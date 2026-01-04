@@ -6,7 +6,8 @@
     <springProperty scope="context" name="appName" source="spring.application.name"/>
     <springProperty scope="context" name="serverPort" source="server.port"/>
     
-	<property name="DEV_HOME" value="C:/TOOLS/DEV/OBSERVABILITY/PROMTAIL/logs-test" />
+<!--     APP_LOG is defined as a global system environment variable. -->
+<!-- 	<property name="APP_LOG" value="C:/TOOLS/DEV/OBSERVABILITY/PROMTAIL/logs-test" /> -->
 
 	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<encoder>
@@ -16,10 +17,10 @@
 
 	<appender name="FILE-ROLLING"
 		class="ch.qos.logback.core.rolling.RollingFileAppender">
-		<file>${DEV_HOME}/${appName}/${appName}--${serverPort}.log</file>
+		<file>${APP_LOG}/${appName}/${appName}--${serverPort}.log</file>
 		<rollingPolicy
 			class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-			<fileNamePattern>${DEV_HOME}/archived/${appName}/${appName}--${serverPort}.%d{yyyy-MM-dd}.%i.log
+			<fileNamePattern>${APP_LOG}/archived/${appName}/${appName}--${serverPort}.%d{yyyy-MM-dd}.%i.log
 			</fileNamePattern>
 			<maxFileSize>100MB</maxFileSize>
 			<maxHistory>30</maxHistory>
